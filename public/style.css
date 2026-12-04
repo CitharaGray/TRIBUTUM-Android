@@ -1,0 +1,126 @@
+:root {
+  --blue: #6a99ff;
+  --pink: #ff69b4;
+  --magenta: #d685c1;
+  --gold: #ffd700;
+  --orange: #fc7b00;
+  --green: #7cfc00;
+  --text: #ffffff;
+  --muted: #d7dcff;
+  --user: rgba(106, 153, 255, 0.35);
+  --assistant: rgba(255, 255, 255, 0.14);
+  --panel: rgba(13, 20, 48, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:
+    linear-gradient(165deg, rgba(13, 20, 48, 0.85), rgba(43, 74, 203, 0.45) 55%, rgba(252, 123, 0, 0.28)),
+    url("/assets/blume-bg.jpg") center / cover no-repeat fixed,
+    #0d1430;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+}
+
+header h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.05em; }
+
+#status { font-size: 0.75rem; color: var(--muted); }
+#status.ok { color: #7ddb8a; }
+#status.err { color: #ff9b9b; }
+
+section, main { width: 100%; max-width: 640px; margin: 0 auto; padding: 1rem; }
+
+form label { display: block; margin-bottom: 0.8rem; font-size: 0.95rem; }
+form input[type="text"], form input[type="number"], form input[type="time"], form select {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1rem;
+}
+form input[type="time"] { width: auto; }
+form input[type="number"] { width: 5.5rem; }
+form select { appearance: none; }
+
+fieldset {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  margin: 1rem 0;
+  padding: 0.8rem;
+}
+legend { color: var(--gold); padding: 0 0.4rem; }
+label.row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+label.row input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--gold); }
+
+button {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:active { transform: scale(0.97); }
+button.primary { background: linear-gradient(135deg, var(--gold), var(--orange)); border: none; color: #2a1400; font-weight: 700; }
+button:disabled { opacity: 0.5; }
+
+#log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 40vh;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 0.5rem 0.2rem;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  animation: pop 0.15s ease-out;
+}
+.msg.user { align-self: flex-end; background: var(--user); border-bottom-right-radius: 4px; }
+.msg.assistant { align-self: flex-start; background: var(--assistant); border-left: 3px solid var(--pink); border-bottom-left-radius: 4px; backdrop-filter: blur(4px); }
+.msg.system { align-self: center; background: transparent; color: var(--muted); font-size: 0.8rem; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+#controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0; }
+
+#chat-form { display: flex; gap: 0.5rem; position: sticky; bottom: 0.6rem; }
+#chat-form input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+#library { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; }
+#library ul { padding-left: 1.1rem; max-height: 30vh; overflow-y: auto; }
+#library li { margin-bottom: 0.35rem; }

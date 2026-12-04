@@ -1,0 +1,14 @@
+{
+  "name": "TRIBUTUM",
+  "short_name": "TRIBUTUM",
+  "description": "TRIBUTUM – Huldigungen und stärkende Worte, wann immer du sie brauchst.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1430",
+  "theme_color": "#2b4acb",
+  "icons": [
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

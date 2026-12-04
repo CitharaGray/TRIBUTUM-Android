@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b4acb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TRIBUTUM">
+  <title>🌸 TRIBUTUM</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icon-512.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🌸 TRIBUTUM</h1>
+    <span id="status" title="Server-Status">…</span>
+  </header>
+
+  <section id="onboarding" hidden>
+    <h2>Willkommen bei TRIBUTUM</h2>
+    <p>Ein paar Angaben, damit deine Huldigungen zu dir passen:</p>
+    <form id="onboarding-form">
+      <label>Sprache
+        <select id="f-language">
+          <option value="de">Deutsch</option>
+          <option value="en">Englisch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="nl">Nederlands</option>
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="zh">中文</option>
+          <option value="ar">العربية</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="tr">Türkçe</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="pl">Polski</option>
+        </select>
+      </label>
+      <label>Dein Name
+        <input id="f-name" type="text" maxlength="60" required autocomplete="off" placeholder="z. B. Alex">
+      </label>
+      <label>Dein Alter
+        <input id="f-age" type="number" min="0" max="120" required placeholder="z. B. 34">
+      </label>
+      <label>Geschlecht
+        <select id="f-gender">
+          <option value="weiblich">Weiblich</option>
+          <option value="maennlich">Männlich</option>
+          <option value="divers">Divers</option>
+        </select>
+      </label>
+      <label>KI-Stimme
+        <select id="f-voice">
+          <option value="weiblich-lieblich">Weiblich – lieblich</option>
+          <option value="weiblich-streng">Weiblich – streng</option>
+          <option value="maennlich-sanft">Männlich – sanft</option>
+          <option value="maennlich-streng">Männlich – streng</option>
+          <option value="altefrau">Altefrau-Stimme</option>
+          <option value="altermann">Altermann-Stimme</option>
+        </select>
+      </label>
+      <label>App-Version
+        <select id="f-plan">
+          <option value="gratis">Gratis-App</option>
+          <option value="premium">Bezahl-App (Premium)</option>
+        </select>
+      </label>
+      <label>Anrede (nur Bezahl-App) – wird jeder Huldigung vorangestellt
+        <input id="f-salutation" type="text" maxlength="60" autocomplete="off" placeholder="z. B. Lieber Peter oder Verehrte Frau Professorin" disabled>
+      </label>
+      <fieldset>
+        <legend>Aktionszeiten</legend>
+        <label class="row"><input id="f-alarm-on" type="checkbox"> Weckdienst um
+          <input id="f-alarm" type="time" value="07:30" disabled>
+        </label>
+        <label class="row"><input id="f-onuse" type="checkbox" checked> Mitteilung nur bei Verwendung der App</label>
+        <label class="row"><input id="f-hourly-on" type="checkbox"> Stündliche Mitteilung von
+          <input id="f-hourly-from" type="number" min="0" max="23" value="8" disabled> bis
+          <input id="f-hourly-to" type="number" min="0" max="23" value="22" disabled> Uhr
+        </label>
+        <label class="row"><input id="f-random-on" type="checkbox"> Zufällige Mitteilungen:
+          <input id="f-random-count" type="number" min="1" max="24" value="3" disabled> pro Tag
+        </label>
+        <label class="row"><input id="f-sound" type="checkbox" checked> 🔔 Toneffekt abspielen („Harmony in three chords“)</label>
+      </fieldset>
+      <button type="submit" class="primary">TRIBUTUM starten ✨</button>
+    </form>
+  </section>
+
+  <section id="abort" hidden>
+    <h2>🌸 TRIBUTUM</h2>
+    <p>Diese App ist für Personen unter 18 Jahren nicht vorgesehen – hier wird abgebrochen.</p>
+    <button id="reset-btn">Neu starten</button>
+  </section>
+
+  <main id="app" hidden>
+    <div id="log" aria-live="polite"></div>
+    <div id="controls">
+      <button id="compliment-btn" class="primary">💌 Huldigung</button>
+      <button id="generate-btn">✨ 25 neue generieren</button>
+      <button id="settings-btn">⚙️ Einstellungen</button>
+    </div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Schreib TRIBUTUM …" required>
+      <button type="submit">Senden</button>
+    </form>
+    <details id="library">
+      <summary>Huldigungs-Bibliothek (<span id="lib-count">0</span>)</summary>
+      <ul id="lib-list"></ul>
+    </details>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

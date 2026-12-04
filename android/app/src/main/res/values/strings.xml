@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TRIBUTUM</string>
+    <string name="title_activity_main">TRIBUTUM</string>
+    <string name="package_name">com.tributum.app</string>
+    <string name="custom_url_scheme">com.tributum.app</string>
+</resources>
